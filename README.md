@@ -266,7 +266,7 @@ Every skill follows the same anatomy:
 agent-skills/
 ├── README.md                     ← You are here
 ├── AGENTS.md                     ← Runtime-agnostic agent guidance
-├── CLAUDE.md                     ← Claude Code session context
+├── CLAUDE.md                     ← Imports AGENTS.md for Claude Code
 ├── CONTRIBUTING.md               ← How to add a skill
 ├── LICENSE                       ← MIT
 ├── .claude-plugin/plugin.json    ← Claude Code plugin manifest

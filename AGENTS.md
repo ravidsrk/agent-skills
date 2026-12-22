@@ -8,7 +8,7 @@ A collection of production-grade **capability skills** for AI agents, focused on
 
 Unlike SDLC-shaped skill packs (e.g. `addyosmani/agent-skills`), these are discrete tools an agent reaches for when the task requires them, not lifecycle steps that fire in sequence.
 
-The autonomous Orca fleets that used to live here moved to [ravidsrk/orca-fleet](https://github.com/ravidsrk/orca-fleet). This repo is capability skills only.
+The autonomous Orca fleets that used to live here moved to [ravidsrk/open-fleet](https://github.com/ravidsrk/open-fleet). This repo is capability skills only.
 
 # Project Structure
 

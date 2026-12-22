@@ -24,7 +24,7 @@
 
 12 capability skills, organized by what they do — not by SDLC phase. These are **discrete capabilities** an agent reaches for when the task fits, not lifecycle steps that fire in sequence.
 
-Looking for the autonomous Orca fleets that used to live here (spec-to-ship, clean-sweep, and the rest)? They moved to their own repo, [**ravidsrk/orca-fleet**](https://github.com/ravidsrk/orca-fleet), rebuilt as ten outcome-named missions over a three-layer architecture. This repo is capability skills only.
+Looking for the autonomous Orca fleets that used to live here (spec-to-ship, clean-sweep, and the rest)? They moved to their own repo, [**ravidsrk/open-fleet**](https://github.com/ravidsrk/open-fleet), rebuilt as ten outcome-named missions over a three-layer architecture. This repo is capability skills only.
 
 # 🌐 Infrastructure
 
@@ -346,7 +346,7 @@ Most agent skill packs are shaped like a software lifecycle — DEFINE → PLAN 
 
 This repo is shaped differently. These are **capability skills** — tools the agent reaches for when the task fits. You don't migrate to AWS as part of a SDLC phase; you migrate when you migrate. You don't run deep research because the workflow says so; you run it when you need evidence.
 
-The two styles are complementary. For SDLC discipline, [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is excellent. For autonomous multi-agent fleets on Orca, [ravidsrk/orca-fleet](https://github.com/ravidsrk/orca-fleet). For real-world infrastructure and content tooling, this repo is what I reach for.
+The two styles are complementary. For SDLC discipline, [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is excellent. For autonomous multi-agent fleets on Orca, [ravidsrk/open-fleet](https://github.com/ravidsrk/open-fleet). For real-world infrastructure and content tooling, this repo is what I reach for.
 
 The shared bet: **portable, public, spec-compliant** skills make agents better.
 

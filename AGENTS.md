@@ -16,7 +16,7 @@ The autonomous Orca fleets that used to live here moved to [ravidsrk/open-fleet]
 skills/        → Capability skills (each with SKILL.md + README.md; scripts/ references/
                  templates/ assets/ as needed)
 docs/          → Per-runtime setup guides + skill-anatomy spec
-scripts/       → Repo-level helpers (validate-skills.py) + banner/ (repo hero reproducer)
+scripts/       → Repo-level helpers (validate-skills.py, check-links.py) + banner/ (repo hero reproducer)
 assets/        → Banner image, screenshots
 .claude-plugin/plugin.json → Claude Code marketplace manifest
 ```
@@ -58,7 +58,7 @@ assets/        → Banner image, screenshots
 # Boundaries
 
 - **Always:** Set required env vars at runtime (in-memory only, never write to disk).
-- **Always:** Validate skills with `python3 scripts/validate-skills.py` before committing changes.
+- **Always:** Run `python3 scripts/validate-skills.py` and `python3 scripts/check-links.py` before committing changes.
 - **Never:** Hardcode secrets in skill scripts or commit them to git. Use env vars.
 - **Never:** Add a skill that's vague advice instead of an actionable, verifiable workflow.
 - **Never:** Duplicate skill instructions in a README — link to `SKILL.md` instead.
@@ -67,6 +67,7 @@ assets/        → Banner image, screenshots
 
 - **Add a new skill:** Copy structure from an existing one (e.g. `cloudflare-dns`), update `SKILL.md` frontmatter, add `README.md`, run validator.
 - **Validate all skills:** `python3 scripts/validate-skills.py`
+- **Check every relative Markdown link:** `python3 scripts/check-links.py`
 - **Install one skill into Claude Code (link, don't copy):** `ln -s "$(pwd)/skills/cloudflare-dns" ~/.claude/skills/cloudflare-dns`
 - **Test locally before committing:** Read your `SKILL.md` as if you were a fresh agent — would you know what to do?
 

@@ -4,7 +4,7 @@
 
 Twelve capability skills — cloudflare-dns, namecheap-dns, fly-to-aws-migration, deep-research (monid), finish-line, parallel-build-integrator, visual-regression, knowledge-capture, knowledge-query, knowledge-maintenance, landing-page-craft, terminal-poster. Work on any harness; set the env vars listed in each README.
 
-The autonomous Orca fleets that used to live here moved to [ravidsrk/orca-fleet](https://github.com/ravidsrk/orca-fleet).
+The autonomous Orca fleets that used to live here moved to [ravidsrk/open-fleet](https://github.com/ravidsrk/open-fleet).
 
 **deep-research name collision:** this repo's skill is monid-based. Other packs may use the same name for a different workflow — last symlink wins under `~/.claude/skills/`.
 

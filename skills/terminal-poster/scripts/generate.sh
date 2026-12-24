@@ -9,6 +9,7 @@
 #   bash generate.sh /tmp/draft.txt /tmp/draft.png --model 2   # cheaper draft tier
 
 set -e
+case "${1:-}" in -h|--help) sed -n '2,${/^#/!q;s/^# \{0,1\}//p;}' "$0"; exit 0;; esac
 
 PROMPT_FILE="${1:-}"
 OUT_PATH="${2:-}"

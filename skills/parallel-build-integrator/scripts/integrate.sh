@@ -5,6 +5,7 @@
 # Usage: integrate.sh <integration-worktree> <side-name> <sha|range>...
 #   e.g. integrate.sh "$SCRATCH/integ" cli 359bb84^..85bd168 c8e6833
 set -euo pipefail
+case "${1:-}" in -h|--help) sed -n '2,${/^#/!q;s/^# \{0,1\}//p;}' "$0"; exit 0;; esac
 . "$(dirname "$0")/lib.sh"
 
 [ $# -ge 3 ] || { sed -n '2,7p' "$0"; exit 2; }

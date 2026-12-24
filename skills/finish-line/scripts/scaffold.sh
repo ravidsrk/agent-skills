@@ -53,7 +53,7 @@ copy() { # copy <src> <dest> [mode]   (only if missing)
 }
 
 echo "finish-line scaffold → $ROOT"
-mkdir -p "$FD/evidence" "$FD/logs" "$FD/bin"
+mkdir -p "$FD/evidence" "$FD/logs" "$FD/bin" "$FD/sources"
 
 put "$FD/RUN" "finish-line $(sed -n 's/^  version: "\(.*\)"$/\1/p' "$SKILL/SKILL.md" | head -1) · started $(fl_now)"
 put "$FD/STATUS" "AUDITING"

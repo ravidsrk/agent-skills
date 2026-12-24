@@ -596,11 +596,13 @@ cmd_brief() {
     if [[ -z "$e" ]]; then
       kind="$(brief_kind "$file")"
       if [[ "$kind" == pdf ]] && ! command -v pdftotext >/dev/null 2>&1; then kind=image; fi
+      # A scanned PDF has no text to quote: like an image, the verifier opens it.
+      if [[ "$kind" == pdf && -z "$quote" ]] && ! pdftotext -q "$file" - 2>/dev/null | grep '[^[:space:]]' >/dev/null; then kind=image; fi
       if [[ -n "$quote" && "$kind" != image && "$kind" != binary ]]; then
         words="$(printf '%s' "$quote" | wc -w | tr -d ' ')"
         if [[ "$words" -lt 3 ]]; then e="quote is too short to locate (3 words or more, copied verbatim)"
         elif ! brief_quote_found "$file" "$kind" "$quote"; then e="quote not found in $file — copy it verbatim from the file, or drop the claim"; fi
-      elif [[ "$basis" != seen && "$kind" == text ]]; then
+      elif [[ "$basis" != seen && "$kind" != image && "$kind" != binary ]]; then
         e="a $basis claim needs the verbatim quote from $file that it rests on"
       elif [[ "$kind" == image || "$kind" == binary ]]; then
         unchecked="$unchecked $id"

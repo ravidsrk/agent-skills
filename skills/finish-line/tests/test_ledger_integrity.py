@@ -114,6 +114,40 @@ class LedgerIntegrity(unittest.TestCase):
         return subprocess.run(["bash", ".finish/verify.sh"], cwd=self.root,
                               env=self.env, capture_output=True, text=True)
 
+    def brief_citing(self, path, content, quote=None):
+        self.write(path, content)
+        claim = {"id": "B-002", "basis": "doc", "claim": "Synthetic second claim", "source": path}
+        if quote is not None:
+            claim["quote"] = quote
+        self.brief["docs"] = ["intent.md", path]
+        self.brief["claims"] = [self.brief["claims"][0], claim]
+        self.save()
+        return self.run_ledger("brief")
+
+    def test_brief_needs_a_quote_from_an_issue_export(self):
+        export = json.dumps({"number": 12, "body": "Synthetic shoppers pay with one saved card."})
+        result = self.brief_citing(".finish/sources/issue-12.json", export)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("B-002: a doc claim needs the verbatim quote", result.stdout)
+        result = self.brief_citing(".finish/sources/issue-12.json", export, "shoppers pay with one saved card")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("BRIEF: VALID", result.stdout)
+
+    def test_brief_needs_a_quote_from_a_pdf_only_when_it_has_text(self):
+        # Stands in for the real tool: each synthetic "PDF" holds the text that would be extracted from it.
+        tool = self.write("synthetic-tools/pdftotext", '#!/bin/sh\ncat "$2"\n')
+        tool.chmod(0o755)
+        self.env["PATH"] = str(tool.parent) + os.pathsep + self.env["PATH"]
+        text = "Synthetic shoppers pay with one saved card.\n\f"
+        result = self.brief_citing("docs/spec.pdf", text)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("B-002: a doc claim needs the verbatim quote", result.stdout)
+        result = self.brief_citing("docs/spec.pdf", text, "shoppers pay with one saved card")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = self.brief_citing("docs/scan.pdf", "\f")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("not machine-checked (images, PDFs): B-002", result.stdout)
+
     def test_copied_gate_fails_on_selected_missing_spec(self):
         (self.root / self.item["verify"]["spec"]).unlink()
         result = self.copied_gate()

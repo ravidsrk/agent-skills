@@ -249,6 +249,12 @@ class GateUpgrade(unittest.TestCase):
         self.assertEqual((self.fd / "verify.sh").read_bytes(), (SKILL / "templates/verify.sh").read_bytes())
         self.assertEqual(self.upgrade("--check").returncode, 0)
 
+    def test_fresh_scaffold_has_the_folder_for_issue_exports(self):
+        shutil.rmtree(self.fd)
+        result = self.run_command("bash", str(SKILL / "scripts/scaffold.sh"))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue((self.fd / "sources").is_dir())
+
     def test_failed_install_preserves_gate_and_reports_no_success(self):
         tools = self.root / "synthetic-tools"
         tools.mkdir()

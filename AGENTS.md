@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, Cursor, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, Mogra, etc.) when working with code in this repository.
+This file provides guidance to AI coding agents (Claude Code, Cursor, GitHub Copilot, Antigravity, Gemini CLI, OpenCode, Mogra, etc.) when working with code in this repository. `CLAUDE.md` imports it, so edit this file only.
 
 # Repository Overview
 
@@ -8,15 +8,25 @@ A collection of production-grade **capability skills** for AI agents, focused on
 
 Unlike SDLC-shaped skill packs (e.g. `addyosmani/agent-skills`), these are discrete tools an agent reaches for when the task requires them, not lifecycle steps that fire in sequence.
 
-The autonomous Orca fleets that used to live here moved to [ravidsrk/orca-fleet](https://github.com/ravidsrk/orca-fleet). This repo is capability skills only.
+The autonomous Orca fleets that used to live here moved to [ravidsrk/open-fleet](https://github.com/ravidsrk/open-fleet). This repo is capability skills only.
 
-# Skill Discovery
+# Project Structure
 
-When working in this repo:
+```
+skills/        → Capability skills (each with SKILL.md + README.md; scripts/ references/
+                 templates/ assets/ as needed)
+docs/          → Per-runtime setup guides + skill-anatomy spec
+scripts/       → Repo-level helpers (validate-skills.py, check-links.py) + banner/ (repo hero reproducer)
+assets/        → Banner image, screenshots
+.claude-plugin/plugin.json → Claude Code marketplace manifest
+```
 
-1. **Use the skill that matches the task.** Check `skills/` for relevant capabilities before implementing from scratch.
-2. **Skills auto-activate via description.** Every `SKILL.md` description includes "Use when..." trigger phrases. Match those.
-3. **Read `SKILL.md` top-to-bottom** before invoking — every skill has setup requirements (env vars, dependencies) declared in frontmatter.
+# Using a Skill
+
+1. **Check `skills/` for a match** before implementing from scratch. Every `SKILL.md` description lists its "Use when..." trigger phrases.
+2. **If several could apply, take the more specific one** (e.g. `cloudflare-dns` over a generic "use the API" approach).
+3. **Read its `SKILL.md` in full, then follow its process exactly.** Don't partially apply or skip steps.
+4. **Set the env vars it needs** before running its scripts. The frontmatter and the skill's README list them.
 
 # Intent → Skill Mapping
 
@@ -35,37 +45,30 @@ When working in this repo:
 | "Audit my notes" / "find broken links" / "what's stale?" / "clean up my knowledge base" | [`knowledge-maintenance`](skills/knowledge-maintenance/SKILL.md) |
 | "Audit my landing page" / "does this look AI-generated?" / "slop score" / "can ChatGPT cite my site?" | [`landing-page-craft`](skills/landing-page-craft/SKILL.md) |
 
-# Execution Model
-
-For every request:
-
-1. **Determine if any skill applies** — even a 30% match is worth checking
-2. **Read the matching `SKILL.md`** in full before acting
-3. **Follow the skill's process exactly** — don't partially apply or skip steps
-4. **Verify required env vars** are set before running scripts (each skill's README lists them)
-5. **If multiple skills could apply**, prefer the more specific one (e.g. `cloudflare-dns` over a generic "use the API" approach)
-
 # Repository Conventions
 
-- Every skill lives in `skills/<name>/` with at minimum `SKILL.md` + `README.md`
+- Every skill lives in `skills/<name>/` with at minimum `SKILL.md` (for agents) + `README.md` (install and usage, for people)
 - YAML frontmatter has `name` (must match directory) + `description` (1-1024 chars, includes both *what* and *when*)
 - Scripts go in `skills/<name>/scripts/`
 - References (loaded on demand) go in `skills/<name>/references/`
 - Templates (boilerplate users copy into their projects) go in `skills/<name>/templates/`
 - Top-level `docs/` is for repo-level setup guides, not skill-specific content
+- Commit as the maintainer (`git config user.name "Ravindra Kumar"`, `git config user.email ravindrakumar8088@gmail.com`), with no AI co-author, session or "Generated with" lines in commits or PR descriptions
 
 # Boundaries
 
-- **Always:** Read `SKILL.md` before invoking. Set required env vars at runtime (in-memory only, never write to disk).
-- **Always:** Validate skills with `python3 scripts/validate-skills.py` before committing changes.
-- **Never:** Hardcode secrets in skill scripts. Use env vars.
+- **Always:** Set required env vars at runtime (in-memory only, never write to disk).
+- **Always:** Run `python3 scripts/validate-skills.py` and `python3 scripts/check-links.py` before committing changes.
+- **Never:** Hardcode secrets in skill scripts or commit them to git. Use env vars.
 - **Never:** Add a skill that's vague advice instead of an actionable, verifiable workflow.
-- **Never:** Duplicate skill instructions in the README — link to `SKILL.md` instead.
+- **Never:** Duplicate skill instructions in a README — link to `SKILL.md` instead.
 
 # Common Operations
 
 - **Add a new skill:** Copy structure from an existing one (e.g. `cloudflare-dns`), update `SKILL.md` frontmatter, add `README.md`, run validator.
 - **Validate all skills:** `python3 scripts/validate-skills.py`
+- **Check every relative Markdown link:** `python3 scripts/check-links.py`
+- **Install one skill into Claude Code (link, don't copy):** `ln -s "$(pwd)/skills/cloudflare-dns" ~/.claude/skills/cloudflare-dns`
 - **Test locally before committing:** Read your `SKILL.md` as if you were a fresh agent — would you know what to do?
 
 # Imagery & Banners
@@ -114,6 +117,7 @@ bash skills/terminal-poster/scripts/generate.sh \
 
 # See Also
 
+- [README.md](README.md) — Public-facing intro and the full skill catalog
 - [docs/skill-anatomy.md](docs/skill-anatomy.md) — Skill structure specification
 - [docs/getting-started.md](docs/getting-started.md) — Setup for any runtime
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Contribution guidelines

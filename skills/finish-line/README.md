@@ -205,7 +205,7 @@ finish-line/
 
 - [`deep-research`](../deep-research/) — evidence for the PRD before there's anything to finish
 - [`cloudflare-dns`](../cloudflare-dns/) / [`namecheap-dns`](../namecheap-dns/) — the DNS step on the human launch checklist
-- [ravidsrk/orca-fleet](https://github.com/ravidsrk/orca-fleet) — hand `references/protocol.md` to a coordinator as the directive; keep the verifier a separate agent
+- [ravidsrk/open-fleet](https://github.com/ravidsrk/open-fleet) — hand `references/protocol.md` to a coordinator as the directive; keep the verifier a separate agent
 
 # Credits
 
